@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора — Mercedes-Benz</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        body {
+            background: #171717;
+            color: #f2f2f2;
+        }
+
+        .admin-container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 25px 60px;
+        }
+
+        .admin-header {
+            margin-bottom: 35px;
+        }
+
+        .admin-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .admin-header p,
+        .section-description {
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .admin-section {
+            background: #202020;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .admin-section h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .stat-card {
+            background: #292929;
+            border: 1px solid #383838;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .admin-form input,
+        .admin-form select,
+        .admin-form textarea {
+            width: 100%;
+            padding: 12px 13px;
+            background: #151515;
+            color: white;
+            border: 1px solid #414141;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .admin-form input:focus,
+        .admin-form select:focus,
+        .admin-form textarea:focus {
+            border-color: #999;
+        }
+
+        .admin-form textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        .admin-form input[type="file"] {
+            padding: 9px;
+        }
+
+        .admin-button {
+            background: #d0d0d0;
+            color: #171717;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .admin-button:hover {
+            background: white;
+        }
+
+        .form-submit {
+            grid-column: 1 / -1;
+            margin-top: 5px;
+        }
+
+        .success-message {
+            color: #8bc99a;
+            background: #243328;
+            border: 1px solid #36543d;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-top: 15px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .section-number {
+            color: #999;
+            font-size: 13px;
+            background: #303030;
+            padding: 5px 9px;
+            border-radius: 5px;
+        }
+
+        .admin-table-wrapper {
+            overflow-x: auto;
+            margin-top: 22px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .admin-table th {
+            color: #aaa;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #414141;
+        }
+
+        .admin-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #333;
+            font-size: 14px;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .admin-table img {
+            width: 85px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-button,
+        .delete-button {
+            display: inline-block;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .edit-button {
+            background: #444;
+        }
+
+        .edit-button:hover {
+            background: #555;
+        }
+
+        .delete-button {
+            background: #713535;
+        }
+
+        .delete-button:hover {
+            background: #914242;
+        }
+
+        .delete-form {
+            margin: 0;
+        }
+
+        .empty-message {
+            color: #999;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 750px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full,
+            .form-submit {
+                grid-column: 1;
+            }
+
+            .admin-container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .admin-section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mercedes-Benz</div>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/models.html">Каталог</a>
+        <a href="/logout">Выйти</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <div class="admin-header">
+        <h1>Панель администратора</h1>
+        <p>Управление автомобилями и базой данных Mercedes-Benz.</p>
+    </div>
+
+    <!-- Статистика -->
+    <section class="admin-section">
+        <h2>Общая статистика</h2>
+        <p class="section-description">
+            Основная информация о базе данных.
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.cars }}</div>
+                <div class="stat-label">Автомобилей</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.generations }}</div>
+                <div class="stat-label">Поколений</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.engines }}</div>
+                <div class="stat-label">Двигателей</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.classes }}</div>
+                <div class="stat-label">Классов</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Поколения -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>Добавление поколения</h2>
+        </div>
+
+        <p class="section-description">
+            Добавление нового поколения автомобилей.
+        </p>
+
+        {% if request.args.get('generation_added') %}
+        <div class="success-message">Поколение успешно добавлено.</div>
+        {% endif %}
+
+        <form action="/admin/add-generation" method="POST" class="admin-form">
+
+            <div class="form-group">
+                <label>Обозначение поколения</label>
+                <input type="text" name="name" placeholder="Например, C218" required>
+            </div>
+
+            <div class="form-group">
+                <label>Год начала выпуска</label>
+                <input type="number" name="start_year" placeholder="2011" required>
+            </div>
+
+            <div class="form-group">
+                <label>Год окончания выпуска</label>
+                <input type="number" name="end_year" placeholder="2017" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Описание</label>
+                <textarea name="description" placeholder="Описание поколения..." required></textarea>
+            </div>
+
+            <button type="submit" class="admin-button form-submit">
+                Добавить поколение
+            </button>
+        </form>
+    </section>
+
+    <!-- Классы -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <span class="section-number">02</span>
+            <h2>Добавление класса</h2>
+        </div>
+
+        <p class="section-description">
+            Добавление нового класса Mercedes-Benz.
+        </p>
+
+        {% if request.args.get('class_added') %}
+        <div class="success-message">Класс успешно добавлен.</div>
+        {% endif %}
+
+        <form action="/admin/add-class" method="POST" class="admin-form">
+
+            <div class="form-group full">
+                <label>Название класса</label>
+                <input type="text" name="name" placeholder="Например, CLS-Class" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Описание</label>
+                <textarea name="description" placeholder="Описание класса..." required></textarea>
+            </div>
+
+            <button type="submit" class="admin-button form-submit">
+                Добавить класс
+            </button>
+        </form>
+    </section>
+
+    <!-- Двигатели -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <span class="section-number">03</span>
+            <h2>Добавление двигателя</h2>
+        </div>
+
+        <p class="section-description">
+            Добавление нового двигателя в справочник.
+        </p>
+
+        {% if request.args.get('engine_added') %}
+        <div class="success-message">Двигатель успешно добавлен.</div>
+        {% endif %}
+
+        <form action="/admin/add-engine" method="POST" class="admin-form">
+
+            <div class="form-group">
+                <label>Название двигателя</label>
+                <input type="text" name="name" placeholder="Например, M157" required>
+            </div>
+
+            <div class="form-group">
+                <label>Объём двигателя</label>
+                <input type="text" name="volume" placeholder="5.5" required>
+            </div>
+
+            <div class="form-group">
+                <label>Тип топлива</label>
+                <select name="fuel" required>
+                    <option value="">Выберите топливо</option>
+                    <option value="Бензин">Бензин</option>
+                    <option value="Дизель">Дизель</option>
+                    <option value="Гибрид">Гибрид</option>
+                    <option value="Электричество">Электричество</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Количество цилиндров</label>
+                <input type="number" name="cylinders" placeholder="8" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Мощность (л.с.)</label>
+                <input type="number" name="power" placeholder="525" min="1" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Описание двигателя</label>
+                <textarea name="description" placeholder="Описание двигателя..." required></textarea>
+            </div>
+
+            <button type="submit" class="admin-button form-submit">
+                Добавить двигатель
+            </button>
+        </form>
+    </section>
+
+    <!-- Страны -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <span class="section-number">04</span>
+            <h2>Добавление страны производства</h2>
+        </div>
+
+        <p class="section-description">
+            Добавление производственной площадки.
+        </p>
+
+        {% if request.args.get('country_added') %}
+        <div class="success-message">Страна успешно добавлена.</div>
+        {% endif %}
+
+        <form action="/admin/add-country" method="POST" class="admin-form">
+
+            <div class="form-group">
+                <label>Страна</label>
+                <input type="text" name="name" placeholder="Германия" required>
+            </div>
+
+            <div class="form-group">
+                <label>Город</label>
+                <input type="text" name="city" placeholder="Штутгарт" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Описание</label>
+                <textarea name="description" placeholder="Описание производственной площадки..." required></textarea>
+            </div>
+
+            <button type="submit" class="admin-button form-submit">
+                Добавить страну
+            </button>
+        </form>
+    </section>
+
+    <!-- Добавление автомобиля -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <span class="section-number">05</span>
+            <h2>Добавление автомобиля</h2>
+        </div>
+
+        <p class="section-description">
+            Заполните данные нового автомобиля и загрузите фотографию.
+        </p>
+
+        {% if request.args.get('success') %}
+        <div class="success-message">Автомобиль успешно добавлен.</div>
+        {% endif %}
+
+        {% if request.args.get('deleted') %}
+        <div class="success-message">Автомобиль успешно удалён.</div>
+        {% endif %}
+
+        {% if request.args.get('updated') %}
+        <div class="success-message">Изменения успешно сохранены.</div>
+        {% endif %}
+
+        <form action="/admin/add-car"
+              method="POST"
+              enctype="multipart/form-data"
+              class="admin-form">
+
+            <div class="form-group">
+                <label>Название автомобиля</label>
+                <input type="text" name="name" placeholder="Mercedes-Benz CLS 63 AMG" required>
+            </div>
+
+            <div class="form-group">
+                <label>Год выпуска</label>
+                <input type="number" name="year" placeholder="2012" required>
+            </div>
+
+            <div class="form-group">
+                <label>Поколение</label>
+                <select name="generation_id" required>
+                    <option value="">Выберите поколение</option>
+                    {% for item in generations %}
+                    <option value="{{ item[0] }}">{{ item[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Класс автомобиля</label>
+                <select name="class_id" required>
+                    <option value="">Выберите класс</option>
+                    {% for item in classes %}
+                    <option value="{{ item[0] }}">{{ item[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Двигатель</label>
+                <select name="engine_id" required>
+                    <option value="">Выберите двигатель</option>
+                    {% for item in engines %}
+                    <option value="{{ item[0] }}">
+                        {{ item[1] }} — {{ item[2] }} л, {{ item[5] }} л.с.
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Страна производства</label>
+                <select name="country_id" required>
+                    <option value="">Выберите страну</option>
+                    {% for item in countries %}
+                    <option value="{{ item[0] }}">
+                        {{ item[1] }} — {{ item[2] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Описание автомобиля</label>
+                <textarea name="description" placeholder="Введите описание автомобиля..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+                <label>Фотография автомобиля</label>
+                <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" required>
+            </div>
+
+            <button type="submit" class="admin-button form-submit">
+                Сохранить автомобиль
+            </button>
+        </form>
+    </section>
+
+    <!-- Список автомобилей -->
+    <section class="admin-section">
+        <div class="section-heading">
+            <span class="section-number">06</span>
+            <h2>Список автомобилей</h2>
+        </div>
+
+        <p class="section-description">
+            Просмотр, редактирование и удаление автомобилей.
+        </p>
+
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Фото</th>
+                        <th>Название</th>
+                        <th>Поколение</th>
+                        <th>Год</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for car in cars %}
+                    <tr>
+                        <td>
+                            {% if car.photo %}
+                            <img src="/{{ car.photo }}" alt="{{ car.name }}">
+                            {% else %}
+                            Нет фото
+                            {% endif %}
+                        </td>
+
+                        <td>{{ car.name }}</td>
+                        <td>{{ car.generation }}</td>
+                        <td>{{ car.year }}</td>
+
+                        <td>
+                            <div class="actions">
+                                <a href="/admin/edit-car/{{ car.id }}" class="edit-button">
+                                    Изменить
+                                </a>
+
+                                <form action="/admin/delete-car/{{ car.id }}"
+                                      method="POST"
+                                      class="delete-form"
+                                      onsubmit="return confirm('Удалить этот автомобиль?');">
+
+                                    <button type="submit" class="delete-button">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not cars %}
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            Автомобили пока не добавлены.
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 История Mercedes-Benz</p>
+</footer>
+
+</body>
+</html>

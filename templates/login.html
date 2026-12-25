@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход администратора</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Mercedes-Benz</div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="history.html">История</a>
+        <a href="models.html">Модели</a>
+    </nav>
+</header>
+
+<main>
+    <section class="welcome" style="max-width: 500px; margin: 70px auto;">
+        <h1>Вход администратора</h1>
+        <p>Введите данные для доступа к панели управления.</p>
+
+        <form action="/login" method="POST">
+            <input
+                type="text"
+                name="username"
+                placeholder="Логин"
+                required
+                style="width:100%; padding:14px; margin-bottom:15px;"
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required
+                style="width:100%; padding:14px; margin-bottom:20px;"
+            >
+
+            <button type="submit" class="button" style="border:0; cursor:pointer;">
+                Войти
+            </button>
+        </form>
+
+        {% if error %}
+        <p style="color:#ff7777; margin-top:20px;">{{ error }}</p>
+        {% endif %}
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 История Mercedes-Benz</p>
+</footer>
+
+</body>
+</html>
